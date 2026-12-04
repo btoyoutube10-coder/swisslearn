@@ -1,1 +1,173 @@
 
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SwissLearn – deine digitale Lernplattform für die Schweiz.">
+    <title>SwissLearn – Gemeinsam besser lernen</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+<aside class="sidebar">
+    <div class="logo">
+        <span class="logo-icon">✚</span>
+        Swiss<span>Learn</span>
+    </div>
+    <p class="nav-label">LERNEN</p>
+    <nav>
+        <button class="nav-btn active" data-page="dashboard">▦ Dashboard</button>
+        <button class="nav-btn" data-page="subjects">▤ Schulfächer</button>
+        <button class="nav-btn" data-page="quiz">◎ Übungsaufgaben</button>
+        <button class="nav-btn" data-page="cards">▱ Karteikarten</button>
+        <button class="nav-btn" data-page="grades">▥ Notenrechner</button>
+        <button class="nav-btn" data-page="goals">✓ Lernziele</button>
+    </nav>
+    <div class="sidebar-bottom">
+        <button id="theme-toggle" class="nav-btn">◐ Dark Mode</button>
+        <small>SwissLearn · Version 1.0</small>
+    </div>
+</aside>
+
+<main>
+    <header class="topbar">
+        <div>
+            <span class="muted">Dein persönlicher Lernbereich</span>
+        </div>
+        <div class="xp-badge">⚡ <span id="header-xp">0</span> XP</div>
+    </header>
+
+    <section id="dashboard" class="page active">
+        <div class="hero">
+            <span class="eyebrow">DEIN WEG ZUM ERFOLG</span>
+            <h1>Bereit, etwas Neues zu lernen?</h1>
+            <p>Deine Ziele. Dein Tempo. Deine Zukunft.</p>
+            <button class="primary" data-page="subjects">Jetzt lernen →</button>
+        </div>
+
+        <div class="stats">
+            <article class="panel">
+                <span>Erfahrungspunkte</span>
+                <h2 id="stat-xp">0</h2>
+                <small>Gesammelte XP</small>
+            </article>
+            <article class="panel">
+                <span>Aufgaben gelöst</span>
+                <h2 id="stat-solved">0</h2>
+                <small>Richtige Antworten</small>
+            </article>
+            <article class="panel">
+                <span>Notendurchschnitt</span>
+                <h2 id="stat-grade">–</h2>
+                <small>Deine erfassten Noten</small>
+            </article>
+            <article class="panel">
+                <span>Lernlevel</span>
+                <h2 id="stat-level">1</h2>
+                <small>Schritt für Schritt</small>
+            </article>
+        </div>
+
+        <h2>Deine Schulfächer</h2>
+        <div id="dashboard-subjects" class="subject-grid"></div>
+
+        <article class="panel progress-panel">
+            <h2>Dein Lernfortschritt</h2>
+            <p id="progress-label">0 von 100 XP bis zum nächsten Level</p>
+            <div class="progress-track">
+                <div id="progress-bar"></div>
+            </div>
+        </article>
+    </section>
+
+    <section id="subjects" class="page">
+        <h1>Schulfächer</h1>
+        <p class="muted">Wähle das Fach, das du üben möchtest.</p>
+        <div id="all-subjects" class="subject-grid"></div>
+    </section>
+
+    <section id="quiz" class="page">
+        <h1>Übungsaufgaben</h1>
+        <p class="muted">Teste dein Wissen und lerne aus deinen Fehlern.</p>
+        <div class="panel">
+            <label for="quiz-subject">Schulfach</label>
+            <select id="quiz-subject">
+                <option value="math">Mathematik</option>
+                <option value="german">Deutsch</option>
+                <option value="english">Englisch</option>
+                <option value="french">Französisch</option>
+            </select>
+            <div class="quiz-meta">
+                <span id="question-number"></span>
+                <span id="quiz-score"></span>
+            </div>
+            <h2 id="question"></h2>
+            <div id="answers"></div>
+            <div id="feedback" aria-live="polite"></div>
+            <button id="next-question" class="primary" hidden>Nächste Aufgabe →</button>
+        </div>
+    </section>
+
+    <section id="cards" class="page">
+        <h1>Karteikarten</h1>
+        <p class="muted">Lerne Vokabeln und wichtige Begriffe.</p>
+        <select id="card-subject">
+            <option value="english">Englisch</option>
+            <option value="french">Französisch</option>
+            <option value="math">Mathematik</option>
+            <option value="german">Deutsch</option>
+        </select>
+        <button id="flashcard" class="flashcard">
+            <small id="card-side">VORDERSEITE</small>
+            <strong id="card-text"></strong>
+            <span>Klicken zum Umdrehen</span>
+        </button>
+        <div class="controls">
+            <button id="prev-card" class="secondary">← Zurück</button>
+            <span id="card-counter"></span>
+            <button id="next-card" class="primary">Weiter →</button>
+        </div>
+    </section>
+
+    <section id="grades" class="page">
+        <h1>Notenrechner</h1>
+        <p class="muted">Behalte deinen Schweizer Notendurchschnitt im Blick.</p>
+        <div class="panel">
+            <form id="grade-form">
+                <label for="grade-subject">Fach</label>
+                <input id="grade-subject" placeholder="z. B. Mathematik" required maxlength="50">
+                <label for="grade-value">Note (1–6)</label>
+                <input id="grade-value" type="number" min="1" max="6" step="0.1" placeholder="4.7" required>
+                <label for="grade-weight">Gewichtung</label>
+                <input id="grade-weight" type="number" min="0.1" max="10" step="0.1" value="1" required>
+                <button class="primary" type="submit">Note hinzufügen</button>
+            </form>
+        </div>
+        <div class="panel grade-result">
+            <span>Gewichteter Durchschnitt</span>
+            <h2 id="grade-average">–</h2>
+        </div>
+        <div id="grade-list"></div>
+        <p class="muted">Der Rechner zeigt deinen erfassten Durchschnitt, nicht automatisch den offiziellen Übertrittsschnitt.</p>
+    </section>
+
+    <section id="goals" class="page">
+        <h1>Meine Lernziele</h1>
+        <p class="muted">Plane kleine, erreichbare Schritte.</p>
+        <div class="panel">
+            <form id="goal-form">
+                <input id="goal-input" placeholder="z. B. 10 Minuten Französisch üben" maxlength="150" required>
+                <button class="primary" type="submit">Ziel hinzufügen</button>
+            </form>
+        </div>
+        <div id="goal-list"></div>
+    </section>
+
+    <footer>SwissLearn · Lernen in deinem Tempo</footer>
+</main>
+
+</body>
+</html>
+
